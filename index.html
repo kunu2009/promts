@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Organizer</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="theme-color" content="#2563eb">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🤖 AI Prompt Organizer</h1>
+            <div class="header-actions">
+                <button id="addPromptBtn" class="btn btn-primary">+ New Prompt</button>
+                <button id="exportBtn" class="btn btn-secondary">Export</button>
+                <button id="importBtn" class="btn btn-secondary">Import</button>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+            </div>
+        </header>
+
+        <!-- Search and Filter Bar -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="🔍 Search prompts...">
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+            </select>
+            <select id="tagFilter">
+                <option value="">All Tags</option>
+            </select>
+        </div>
+
+        <!-- Prompts Grid -->
+        <div id="promptsGrid" class="prompts-grid"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <p>📝 No prompts yet. Create your first prompt!</p>
+        </div>
+    </div>
+
+    <!-- Modal for Adding/Editing Prompts -->
+    <div id="promptModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add New Prompt</h2>
+            <form id="promptForm">
+                <div class="form-group">
+                    <label for="promptTitle">Title *</label>
+                    <input type="text" id="promptTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="promptCategory">Category *</label>
+                    <input type="text" id="promptCategory" list="categories" required>
+                    <datalist id="categories"></datalist>
+                </div>
+                
+                <div class="form-group">
+                    <label for="promptContent">Prompt Content *</label>
+                    <textarea id="promptContent" rows="8" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="promptTags">Tags (comma-separated)</label>
+                    <input type="text" id="promptTags" placeholder="e.g., chatgpt, claude, writing">
+                </div>
+                
+                <div class="form-group">
+                    <label for="promptPlatform">Platform</label>
+                    <select id="promptPlatform">
+                        <option value="universal">Universal</option>
+                        <option value="chatgpt">ChatGPT</option>
+                        <option value="claude">Claude</option>
+                        <option value="gemini">Gemini</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="promptVariables">Variables (JSON format)</label>
+                    <textarea id="promptVariables" rows="3" placeholder='{"name": "John", "topic": "AI"}'></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Prompt</button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
